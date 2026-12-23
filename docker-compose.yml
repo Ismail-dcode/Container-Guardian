@@ -1,0 +1,43 @@
+services:
+  container-guardian:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: container-guardian:1.0.0
+    container_name: container-guardian
+    restart: unless-stopped
+    pid: host
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - PSUTIL_PROCFS_PATH=/host/proc
+      - HOST_PROC_PATH=/host/proc
+      - HOST_ROOT_PATH=/host/root
+      - DOCKER_HOST_SOCKET=/var/run/docker.sock
+      - DATABASE_URL=sqlite:////data/guardian.db
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /proc:/host/proc:ro
+      - /:/host/root:ro
+      - container-guardian-data:/data
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python3",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/v1/health', timeout=3)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  container-guardian-data:
+    name: container-guardian-data
