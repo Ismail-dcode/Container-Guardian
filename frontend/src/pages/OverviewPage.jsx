@@ -78,24 +78,30 @@ export default function OverviewPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-2xl font-semibold tracking-tight text-slate-100">Overview</h2>
-          <p className="text-sm text-slate-400">
+          <div className="flex items-center gap-2.5">
+            <h2 className="text-2xl font-semibold tracking-tight text-slate-50">Overview</h2>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-emerald-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              Live
+            </span>
+          </div>
+          <p className="mt-1 text-sm text-slate-400">
             Real-time Docker environment and Linux host telemetry
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="flex rounded-lg border border-[#1f2a40] bg-[#111827] p-1">
+          <div className="flex rounded-xl border border-white/[0.06] bg-[#0e1218] p-1">
             {RANGE_OPTIONS.map((opt) => (
               <button
                 key={opt.value}
                 type="button"
                 onClick={() => setHours(opt.value)}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-all ${
                   hours === opt.value
-                    ? 'bg-sky-500/20 text-sky-400'
+                    ? 'bg-sky-500/15 text-sky-300 ring-1 ring-sky-500/25'
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
@@ -106,7 +112,7 @@ export default function OverviewPage() {
           <button
             type="button"
             onClick={() => refetch()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#1f2a40] bg-[#111827] px-3 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-slate-600 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.06] bg-[#0e1218] px-3 py-2 text-xs font-medium text-slate-300 transition-all hover:border-white/[0.15] hover:text-white"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? 'animate-spin text-sky-400' : ''}`} />
             Refresh
@@ -273,11 +279,11 @@ export default function OverviewPage() {
 
       {/* Recent Container Activity */}
       <div className="card overflow-hidden">
-        <div className="flex items-center justify-between border-b border-[#1f2a40] px-5 py-4">
+        <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-4">
           <h3 className="text-sm font-semibold text-slate-200">Recent Container Activity</h3>
           <Link
             to="/containers"
-            className="inline-flex items-center gap-1 text-xs font-medium text-sky-400 hover:text-sky-300"
+            className="inline-flex items-center gap-1 text-xs font-medium text-sky-400 transition-colors hover:text-sky-300"
           >
             View all containers
             <ArrowRight className="h-3.5 w-3.5" />
@@ -285,7 +291,7 @@ export default function OverviewPage() {
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-[#1f2a40] bg-slate-900/50 text-xs uppercase tracking-wider text-slate-400">
+            <thead className="border-b border-white/[0.06] bg-white/[0.02] text-[11px] font-medium uppercase tracking-wider text-slate-500">
               <tr>
                 <th className="px-5 py-3">Name</th>
                 <th className="px-5 py-3">Image</th>
@@ -296,7 +302,7 @@ export default function OverviewPage() {
                 <th className="px-5 py-3 text-right">Restarts</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1f2a40]/70">
+            <tbody className="divide-y divide-white/[0.05]">
               {(data?.recent_containers || []).length === 0 ? (
                 <tr>
                   <td colSpan={7} className="px-5 py-8 text-center text-slate-500">
@@ -305,32 +311,32 @@ export default function OverviewPage() {
                 </tr>
               ) : (
                 data.recent_containers.map((c) => (
-                  <tr key={c.container_id} className="transition-colors hover:bg-slate-800/40">
-                    <td className="px-5 py-3 font-medium">
+                  <tr key={c.container_id} className="transition-colors hover:bg-white/[0.025]">
+                    <td className="px-5 py-3.5 font-medium">
                       <Link
                         to={`/containers/${c.short_id}`}
-                        className="text-sky-400 hover:text-sky-300 hover:underline"
+                        className="text-slate-100 transition-colors hover:text-sky-400"
                       >
                         {c.name}
                       </Link>
                       <div className="font-mono text-[11px] text-slate-500">{c.short_id}</div>
                     </td>
-                    <td className="px-5 py-3 max-w-[220px] truncate font-mono text-xs text-slate-300">
+                    <td className="px-5 py-3.5 max-w-[220px] truncate font-mono text-xs text-slate-400">
                       {c.image}
                     </td>
-                    <td className="px-5 py-3">
+                    <td className="px-5 py-3.5">
                       <StatusBadge status={c.status} />
                     </td>
-                    <td className="px-5 py-3">
+                    <td className="px-5 py-3.5">
                       <HealthBadge health={c.health} />
                     </td>
-                    <td className="px-5 py-3 text-right font-mono text-xs text-slate-200">
+                    <td className="px-5 py-3.5 text-right font-mono text-xs text-slate-200 tabular-nums">
                       {formatPercent(c.cpu_percent)}
                     </td>
-                    <td className="px-5 py-3 text-right font-mono text-xs text-slate-200">
+                    <td className="px-5 py-3.5 text-right font-mono text-xs text-slate-200 tabular-nums">
                       {formatMb(c.memory_mb)}
                     </td>
-                    <td className="px-5 py-3 text-right font-mono text-xs text-slate-300">
+                    <td className="px-5 py-3.5 text-right font-mono text-xs text-slate-400 tabular-nums">
                       {c.restart_count}
                     </td>
                   </tr>

@@ -77,7 +77,7 @@ export default function ContainersPage() {
       <div className="card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-[#1f2a40] bg-slate-900/50 text-xs uppercase tracking-wider text-slate-400">
+            <thead className="border-b border-white/[0.06] bg-white/[0.02] text-[11px] font-medium uppercase tracking-wider text-slate-500">
               <tr>
                 <th className="px-5 py-3">Container</th>
                 <th className="px-5 py-3">Image</th>
@@ -89,7 +89,7 @@ export default function ContainersPage() {
                 <th className="px-5 py-3 text-right">Logs</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1f2a40]/70">
+            <tbody className="divide-y divide-white/[0.05]">
               {isLoading ? (
                 <tr>
                   <td colSpan={8} className="px-5 py-8 text-center text-slate-500">
