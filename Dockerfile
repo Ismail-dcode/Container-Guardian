@@ -16,15 +16,33 @@ RUN npm run build
 # ==============================================================================
 FROM python:3.12-slim AS runtime
 
+# Bake all default configuration into the image so no -e flags are required.
+# Note: SystemMonitor automatically sets PSUTIL_PROCFS_PATH=/host/proc when
+# /proc:/host/proc:ro is mounted, and safely falls back to /proc otherwise.
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
-    PSUTIL_PROCFS_PATH=/host/proc \
+    APP_NAME="Container Guardian" \
+    APP_ENV=production \
+    APP_HOST=0.0.0.0 \
+    APP_PORT=8080 \
+    LOG_LEVEL=INFO \
+    DOCKER_HOST_SOCKET=/var/run/docker.sock \
     HOST_PROC_PATH=/host/proc \
     HOST_ROOT_PATH=/host/root \
     DATABASE_URL=sqlite:////data/guardian.db \
-    APP_HOST=0.0.0.0 \
-    APP_PORT=8080
+    METRICS_RETENTION_DAYS=7 \
+    CONTAINER_METRICS_INTERVAL=5 \
+    HOST_METRICS_INTERVAL=5 \
+    DISK_METRICS_INTERVAL=30 \
+    RESTART_COUNT_INTERVAL=10 \
+    RETENTION_CLEANUP_INTERVAL=3600 \
+    DEFAULT_LOG_TAIL=200 \
+    MAX_LOG_TAIL=1000 \
+    ADMIN_USERNAME=admin \
+    COOKIE_SECURE=false \
+    SESSION_COOKIE_NAME=cg_session \
+    SESSION_EXPIRE_HOURS=24
 
 WORKDIR /app
 
@@ -42,6 +60,7 @@ COPY --from=frontend-builder /build/frontend/dist ./frontend/dist
 # Ensure persistent SQLite directory exists
 RUN mkdir -p /data
 
+# Declare persistent volume for SQLite database and generated credentials
 VOLUME ["/data"]
 
 EXPOSE 8080

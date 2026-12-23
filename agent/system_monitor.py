@@ -67,8 +67,11 @@ class SystemMonitor:
                 psutil.PROCFS_PATH = self.host_proc_path
             logger.info("SystemMonitor using host procfs at %s", self.host_proc_path)
         else:
+            os.environ.pop("PSUTIL_PROCFS_PATH", None)
+            if hasattr(psutil, "PROCFS_PATH"):
+                psutil.PROCFS_PATH = "/proc"
             logger.info(
-                "Host procfs %s not mounted; falling back to local procfs/system metrics.",
+                "Host procfs %s not mounted; falling back to local /proc metrics.",
                 self.host_proc_path,
             )
 

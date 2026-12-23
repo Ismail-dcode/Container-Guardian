@@ -1,3 +1,5 @@
+version: "3.7"
+
 services:
   container-guardian:
     build:
@@ -10,8 +12,7 @@ services:
     ports:
       - "${APP_PORT:-8080}:8080"
     env_file:
-      - path: .env
-        required: false
+      - .env
     environment:
       - PSUTIL_PROCFS_PATH=/host/proc
       - HOST_PROC_PATH=/host/proc
