@@ -6,11 +6,11 @@ export default {
     extend: {
       colors: {
         guardian: {
-          bg: '#0b0f17',
-          surface: '#111827',
-          card: '#131c2e',
-          border: '#1f2a40',
-          accent: '#38bdf8',
+          bg: '#000000',
+          surface: '#09090b',
+          card: '#0c0c0f',
+          border: '#1f1f23',
+          accent: '#ffffff',
         },
       },
       fontFamily: {

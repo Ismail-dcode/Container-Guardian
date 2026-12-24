@@ -1,38 +1,36 @@
 import React from 'react';
 
-const STATUS_STYLES = {
-  running: 'bg-emerald-500/10 text-emerald-300 ring-emerald-500/20',
-  exited: 'bg-slate-500/10 text-slate-400 ring-slate-500/20',
-  stopped: 'bg-slate-500/10 text-slate-400 ring-slate-500/20',
-  dead: 'bg-rose-500/10 text-rose-300 ring-rose-500/20',
-  paused: 'bg-amber-500/10 text-amber-300 ring-amber-500/20',
-  restarting: 'bg-sky-500/10 text-sky-300 ring-sky-500/20',
-  created: 'bg-indigo-500/10 text-indigo-300 ring-indigo-500/20',
+const STATUS_DOTS = {
+  running: 'bg-emerald-400',
+  exited: 'bg-zinc-600',
+  stopped: 'bg-zinc-600',
+  dead: 'bg-red-500',
+  paused: 'bg-zinc-400',
+  restarting: 'bg-white animate-pulse',
+  created: 'bg-zinc-500',
 };
 
-const HEALTH_STYLES = {
-  healthy: 'bg-emerald-500/10 text-emerald-300 ring-emerald-500/20',
-  unhealthy: 'bg-rose-500/10 text-rose-300 ring-rose-500/20',
-  starting: 'bg-amber-500/10 text-amber-300 ring-amber-500/20',
-  none: 'bg-white/[0.03] text-slate-500 ring-white/[0.08]',
+const HEALTH_DOTS = {
+  healthy: 'bg-emerald-400',
+  unhealthy: 'bg-red-500',
+  starting: 'bg-zinc-300 animate-pulse',
+  none: 'bg-zinc-700',
 };
 
 export function StatusBadge({ status }) {
   const key = (status || 'unknown').toLowerCase();
-  const style = STATUS_STYLES[key] || 'bg-slate-500/10 text-slate-300 ring-slate-500/20';
+  const dot = STATUS_DOTS[key] || 'bg-zinc-500';
+  const isRunning = key === 'running';
+
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium capitalize ring-1 ${style}`}>
-      <span
-        className={`h-1.5 w-1.5 rounded-full ${
-          key === 'running'
-            ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]'
-            : key === 'dead'
-            ? 'bg-rose-400'
-            : key === 'paused'
-            ? 'bg-amber-400'
-            : 'bg-slate-500'
-        }`}
-      />
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 font-mono text-[11px] capitalize ${
+        isRunning
+          ? 'border-white/20 bg-white/[0.06] text-white'
+          : 'border-white/[0.08] bg-transparent text-zinc-400'
+      }`}
+    >
+      <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
       {key}
     </span>
   );
@@ -40,9 +38,11 @@ export function StatusBadge({ status }) {
 
 export function HealthBadge({ health }) {
   const key = (health || 'none').toLowerCase();
-  const style = HEALTH_STYLES[key] || HEALTH_STYLES.none;
+  const dot = HEALTH_DOTS[key] || HEALTH_DOTS.none;
+
   return (
-    <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium capitalize ring-1 ${style}`}>
+    <span className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-white/[0.02] px-2 py-0.5 font-mono text-[11px] capitalize text-zinc-300">
+      <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
       {key === 'none' ? 'N/A' : key}
     </span>
   );

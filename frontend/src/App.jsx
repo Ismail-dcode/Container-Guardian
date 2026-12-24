@@ -14,8 +14,8 @@ function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0b0f17] text-slate-400">
-        <Loader2 className="h-6 w-6 animate-spin text-sky-400" />
+      <div className="flex min-h-screen items-center justify-center bg-black text-zinc-400">
+        <Loader2 className="h-5 w-5 animate-spin text-white" />
       </div>
     );
   }

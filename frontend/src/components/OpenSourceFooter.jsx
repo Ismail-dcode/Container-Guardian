@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, Github, Globe, Heart } from 'lucide-react';
+import { ArrowUpRight, Github, Globe } from 'lucide-react';
 
 export const PROJECT_LINKS = {
   repo: 'https://github.com/Ismail-dcode/Container-Guardian',
@@ -9,28 +9,27 @@ export const PROJECT_LINKS = {
 
 export function OpenSourceFooter() {
   return (
-    <footer className="mt-12 border-t border-white/[0.06] pt-6 pb-4">
+    <footer className="mt-14 border-t border-white/[0.08] pt-6 pb-4">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
-            <span>Container-Guardian</span>
-            <span className="rounded-full border border-sky-500/25 bg-sky-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-sky-300">
+          <div className="flex items-center gap-2 text-xs font-medium text-white">
+            <span className="tracking-tight">Container-Guardian</span>
+            <span className="rounded border border-white/15 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-zinc-300">
               Open Source
             </span>
           </div>
-          <p className="max-w-xl text-xs leading-relaxed text-slate-500">
-            Built for the self-hosting and DevOps community — lightweight, transparent, single-container
-            Docker &amp; Linux observability. Developed with{' '}
-            <Heart className="inline h-3 w-3 text-rose-400/90 align-[-1px]" /> by{' '}
+          <p className="max-w-xl text-xs leading-relaxed text-zinc-500">
+            Lightweight, single-container Docker &amp; Linux observability for the self-hosting community.
+            Engineered by{' '}
             <a
               href={PROJECT_LINKS.portfolio}
               target="_blank"
               rel="noreferrer"
-              className="font-medium text-slate-300 transition-colors hover:text-sky-400"
+              className="font-medium text-zinc-200 underline decoration-zinc-700 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
             >
               Ismail Shaikh
             </a>
-            . Contributions, issues, and stars are welcome on GitHub.
+            .
           </p>
         </div>
 
@@ -39,17 +38,17 @@ export function OpenSourceFooter() {
             href={PROJECT_LINKS.repo}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 text-xs font-medium text-slate-300 transition-all hover:border-sky-500/35 hover:bg-sky-500/10 hover:text-sky-300"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:border-white/35 hover:bg-white hover:text-black"
           >
             <Github className="h-3.5 w-3.5" />
-            Source Repo
-            <ExternalLink className="h-3 w-3 opacity-60" />
+            GitHub Repo
+            <ArrowUpRight className="h-3 w-3 opacity-70" />
           </a>
           <a
             href={PROJECT_LINKS.github}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 text-xs font-medium text-slate-400 transition-all hover:border-white/[0.18] hover:text-slate-200"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] px-3 py-1.5 font-mono text-xs text-zinc-400 transition-colors hover:border-white/25 hover:text-white"
           >
             @Ismail-dcode
           </a>
@@ -57,7 +56,7 @@ export function OpenSourceFooter() {
             href={PROJECT_LINKS.portfolio}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 text-xs font-medium text-slate-400 transition-all hover:border-white/[0.18] hover:text-slate-200"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] px-3 py-1.5 text-xs font-medium text-zinc-400 transition-colors hover:border-white/25 hover:text-white"
           >
             <Globe className="h-3.5 w-3.5" />
             Portfolio
