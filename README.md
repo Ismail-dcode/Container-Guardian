@@ -11,11 +11,11 @@ Self-hosted, single-container Docker and Linux host monitoring platform. Runs Fa
 
 | Overview | Containers |
 |---|---|
-| ![Overview](assets/overview.png) | ![Containers](assets/containers.png) |
+| ![Overview](assets/images/overview.png) | ![Containers](assets/images/containers.png) |
 
 | Application Logs | System Monitoring |
 |---|---|
-| ![Logs](assets/logs.png) | ![System](assets/system.png) |
+| ![Logs](assets/images/logs.png) | ![System](assets/images/system.png) |
 
 ---
 
